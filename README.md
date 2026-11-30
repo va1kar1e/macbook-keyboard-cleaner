@@ -31,3 +31,6 @@ Pushing a tag like `v1.0.0` makes GitHub Actions build the app and attach the zi
 ```bash
 git tag v1.0.0 && git push origin v1.0.0
 ```
+
+## License
+MIT — see [LICENSE](LICENSE).

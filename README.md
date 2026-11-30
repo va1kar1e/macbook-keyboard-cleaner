@@ -9,8 +9,11 @@ A tiny macOS app that temporarily disables every keyboard key (including media/b
 
 The power / Touch ID button cannot be blocked by software.
 
+## Download
+Grab `Macbook-Keyboard-Cleaner.zip` from the [Releases](../../releases) page, unzip, and right-click → Open the first time (the app is ad-hoc signed, not notarized).
+
 ## Build
-Requires Xcode Command Line Tools.
+Requires Xcode Command Line Tools. Produces a universal (Apple Silicon + Intel) app.
 
 ```bash
 ./build.sh
@@ -21,3 +24,10 @@ The app is ad-hoc signed; if Gatekeeper complains, right-click → Open.
 
 ## How it works
 A `CGEventTap` swallows keyDown / keyUp / flagsChanged / system-defined events while locked. Source: `src/main.swift`. The icon is drawn by `icon/make_icon.swift`.
+
+## Releases
+Pushing a tag like `v1.0.0` makes GitHub Actions build the app and attach the zip to a Release. Every push to `main` also uploads the build as a workflow artifact.
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
